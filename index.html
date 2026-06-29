@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>专属告白❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        * {
+            font-family: "楷体", "KaiTi", "STKaiti", "SimSun", "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        /* 爱心启动页 */
+        .heart-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a001a 0%, #4d004d 50%, #800080 100%);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 1.5s ease, transform 1.5s ease;
+            overflow: hidden;
+        }
+        .heart-page::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,105,180,0.2) 0%, transparent 70%);
+            animation: bgFloat 8s infinite ease-in-out;
+        }
+        @keyframes bgFloat {
+            0% { transform: translate(-20%, -20%) scale(1); }
+            50% { transform: translate(-15%, -15%) scale(1.1); }
+            100% { transform: translate(-20%, -20%) scale(1); }
+        }
+        .heart-page h1 {
+            color: #fff;
+            font-size: 26px;
+            margin-bottom: 24px;
+            text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff69b4, 0 0 45px #ff69b4;
+            z-index: 10;
+            animation: textGlow 3s infinite ease-in-out;
+        }
+        @keyframes textGlow {
+            0%,100% { text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff69b4; }
+            50% { text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff69b4, 0 0 60px #ff4da6; }
+        }
+        .heart-page button {
+            background: linear-gradient(90deg, #ff69b4, #ff4da6);
+            color: white;
+            padding: 12px 32px;
+            border: none;
+            border-radius: 50px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(255, 105, 180, 0.5);
+            z-index: 10;
+            position: relative;
+            overflow: hidden;
+        }
+        .heart-page button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: btnShine 2s infinite linear;
+        }
+        @keyframes btnShine {
+            100% { left: 100%; }
+        }
+        .heart-page button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+        }
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            transform: rotate(45deg);
+            animation: heartBeat 1.5s infinite ease-in-out;
+            opacity: 0.8;
+            box-shadow: 0 0 15px #ff69b4;
+        }
+        .heart::before, .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            border-radius: 50%;
+        }
+        .heart::before { top: -10px; left: 0; }
+        .heart::after { top: 0; left: -10px; }
+        @keyframes heartBeat {
+            0% { transform: rotate(45deg) scale(0.8); }
+            50% { transform: rotate(45deg) scale(1.2); }
+            100% { transform: rotate(45deg) scale(0.8); }
+        }
+        .heart.special {
+            background: #ff87ab;
+            box-shadow: 0 0 20px #ff87ab;
+            animation: heartBeat 1s infinite ease-in-out, heartFloat 6s infinite linear;
+        }
+        .heart.special::before, .heart.special::after {
+            background: #ff87ab;
+        }
+        @keyframes heartFloat {
+            0% { transform: rotate(45deg) translateY(0); }
+            50% { transform: rotate(45deg) translateY(-50px); }
+            100% { transform: rotate(45deg) translateY(0); }
+        }
+
+        /* 星河页面统一背景（返回初心） */
+        .star-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a001a 0%, #4d004d 50%, #800080 100%);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            animation: starTwinkle 2s infinite ease-in-out;
+        }
+        .star.big { width: 3px; height: 3px; background: #ffd700; }
+        .star.bright { width: 4px; height: 4px; background: #fff; animation: starTwinkle 1.5s infinite ease-in-out; }
+        .shooting-star {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, #fff, transparent);
+            border-radius: 50%;
+            animation: shooting 3s infinite linear;
+        }
+        .shooting-star.color {
+            background: linear-gradient(90deg, #ff69b4, #6495ed, transparent);
+            width: 150px;
+            height: 3px;
+        }
+        @keyframes starTwinkle {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        @keyframes shooting {
+            0% { transform: translateX(150vw) translateY(-50vh) rotate(45deg); opacity: 1; }
+            100% { transform: translateX(-60vw) translateY(100vh) rotate(45deg); opacity: 0; }
+        }
+        .star-page h2 {
+            color: #fff;
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+            padding: 0 20px;
+            animation: starTextGlow 4s infinite ease-in-out;
+        }
+        @keyframes starTextGlow {
+            0%,100% { text-shadow: 0 0 15px #fff, 0 0 30px #6495ed; }
+            50% { text-shadow: 0 0 20px #fff, 0 0 40px #6495ed, 0 0 60px #4169e1; }
+        }
+        .star-page p {
+            color: #fff;
+            font-size: 17px;
+            text-shadow: 0 0 15px #6495ed;
+            z-index: 10;
+            text-align: center;
+            padding: 0 20px;
+            margin-bottom: 28px;
+        }
+        .star-page button {
+            margin-top: 24px;
+            background: linear-gradient(90deg, #6495ed, #4169e1);
+            color: white;
+            padding: 12px 32px;
+            border: none;
+            border-radius: 50px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(100, 149, 237, 0.5);
+            z-index: 10;
+        }
+        .star-page button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: btnShine 2s infinite linear;
+        }
+        .star-page button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(100, 149, 237, 0.6);
+        }
+
+        /* 主页面 */
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='%23ff69b433'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: repeat;
+            opacity: 0.3;
+            z-index: -1;
+            animation: bgHeartFloat 20s infinite linear;
+        }
+        @keyframes bgHeartFloat {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        .music-control {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #fff, #ffe6f2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+            z-index: 1000;
+            cursor: pointer;
+        }
+        .music-icon {
+            font-size: 24px;
+            animation: musicRotate 3s linear infinite;
+        }
+        @keyframes musicRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .music-control.pause .music-icon { animation: none; }
+        .card {
+            background-color: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(213, 90, 139, 0.25);
+            text-align: center;
+            width: 100%;
+            max-width: 360px;
+            position: relative;
+            overflow: hidden;
+            animation: cardBreath 4s infinite ease-in-out;
+            border: 1px solid rgba(255, 105, 180, 0.25);
+        }
+        @keyframes cardBreath {
+            0%,100% { box-shadow: 0 12px 30px rgba(213, 90, 139, 0.25); }
+            50% { box-shadow: 0 12px 40px rgba(213, 90, 139, 0.4), inset 0 0 20px rgba(255, 150, 200, 0.15); }
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #ff69b4, #ff87ab, #ff69b4);
+            background-size: 200% 100%;
+            animation: gradientMove 4s infinite linear;
+        }
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        h2 {
+            color: #d55a8b;
+            margin-bottom: 20px;
+            font-size: 21px;
+            line-height: 1.4;
+        }
+        p {
+            color: #666;
+            margin-bottom: 28px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 16px 0;
+            font-size: 17px;
+            text-align: center;
+            border: 2px solid #f0f0f0;
+            border-radius: 14px;
+            background: #fff;
+        }
+        input:focus {
+            outline: none;
+            border-color: #ff69b4;
+            box-shadow: 0 0 0 4px rgba(255, 105, 180, 0.15);
+        }
+        button {
+            background: linear-gradient(90deg, #ff69b4, #ff4da6);
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 17px;
+            cursor: pointer;
+            margin: 8px 4px;
+            box-shadow: 0 6px 15px rgba(255, 105, 180, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: btnShine 2s infinite linear;
+        }
+        button:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(255, 105, 180, 0.35); }
+
+        /* 弹窗 */
+        .modal {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            padding: 15px;
+            backdrop-filter: blur(8px);
+        }
+        .modal-normal {
+            display: none;
+            z-index: 999;
+        }
+        .modal-content {
+            background: #fff;
+            padding: 30px 22px;
+            border-radius: 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 360px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+            animation: modalIn 0.5s ease;
+            border: 1px solid rgba(255, 105, 180, 0.3);
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal-content p {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+        .commit-text {
+            font-size: 15px;
+            line-height: 1.8;
+            text-align: left;
+            color: #333;
+            margin: 16px 0;
+            padding: 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+        .input-modal {
+            width: 100%;
+            padding: 14px;
+            margin: 18px 0;
+            font-size: 17px;
+            border: 2px solid #f0f0f0;
+            border-radius: 14px;
+            box-sizing: border-box;
+        }
+        textarea.input-modal {
+            min-height: 280px;
+            text-align: left;
+            padding: 16px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+        .modal button {
+            background: linear-gradient(90deg, #ff69b4, #ff4da6);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 16px;
+            margin: 6px;
+            cursor: pointer;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 420px) {
+            .heart-page h1 { font-size: 24px; }
+            .star-page h2 { font-size: 26px; }
+            .star-page p { font-size: 16px; }
+            .card { padding: 30px 20px; }
+            .card h2 { font-size: 20px; }
+            .commit-text { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 初始化填写弹窗 -->
+    <div id="initModal" class="modal">
+        <div class="modal-content">
+            <h2 style="color:#ff69b4;">初始信息填写</h2>
+            <p>请填写完整信息开启告白</p>
+            <input class="input-modal" id="confessorName" placeholder="告白人姓名">
+            <input class="input-modal" id="confessedName" placeholder="被表白人姓名">
+            <input class="input-modal" id="scoreTimeRange" placeholder="打分时间段">
+            <button onclick="saveInitInfo()">确认开启</button>
+        </div>
+    </div>
+
+    <!-- 爱心启动页 -->
+    <div class="heart-page" id="heartPage">
+        <h1 id="heartPageTitle">❤️同学，准备好了嘛❤️</h1>
+        <button onclick="enterMainPage()">点击，开启我的告白之旅 💖</button>
+    </div>
+
+    <!-- 返回初心 星河页面 -->
+    <div class="star-page" id="starPage">
+        <h2>往后余生，星河皆是你</h2>
+        <p>愿我们的爱，如星空般浩瀚，永不落幕 ✨</p>
+        <button onclick="closeStarPage()">返回初心</button>
+    </div>
+
+    <!-- 音乐按钮 -->
+    <div class="music-control" id="musicBtn">
+        <span class="music-icon">🎵</span>
+    </div>
+
+    <!-- 打分主卡片 -->
+    <div class="card">
+        <h2 id="cardTitle">💖 亲爱的同学 💖</h2>
+        <p id="cardDesc">在指定时间段内，同学的表现是否合格，为TA在此期间的表现打个分吧🥰</p>
+        <input type="number" id="score" placeholder="宝宝，百分制哦~">
+        <button onclick="checkScore()">确认打分</button>
+    </div>
+
+    <!-- 通用弹窗 -->
+    <div id="myModal" class="modal modal-normal">
+        <div class="modal-content">
+            <div id="modalMain"></div>
+        </div>
+    </div>
+
+    <!-- 背景音乐 -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="马良 - 往后余生.mp3" type="audio/mpeg">
+        您的浏览器不支持音频播放
+    
+
+<script>
+    let confessorName = "";
+    let confessedName = "";
+    let scoreTimeRange = "";
+    let customCommitText = "";
+    const defaultCommit = `
+专属爱意承诺书
+————————————————
+致我最心动的${confessedName}：
+
+从我动心的那一刻起，便下定决心好好对待你，在此许下永久承诺：
+💌 满心满眼只有你，主动和异性保持距离，不搞暧昧，不隐瞒心事
+💌 吵架绝不冷处理，不消失不敷衍，愿意低头沟通，包容你的小情绪
+💌 记住所有与你有关的日子，制造小惊喜，认真对待每一次相处
+💌 消息及时回复，事事有交代，不让你独自胡思乱想、缺乏安全感
+💌 尊重你的喜好与选择，凡事和你商量，不会擅自做决定
+💌 愿意倾听你的委屈，做你的避风港，难过时第一时间安抚你
+💌 坦诚所有心事，不藏矛盾，有问题当场解决，不堆积隔阂
+💌 愿意为你改变缺点，努力变得更好，配得上你的温柔
+💌 一起规划往后的生活，共享三餐四季，风雨一同分担
+💌 此生认定你，初心不变，长久陪伴，不离不弃
+
+愿岁岁相伴，年年相依，爱意只予你一人。
+`;
+
+    const modal = document.getElementById("myModal");
+    const modalMain = document.getElementById("modalMain");
+    const initModal = document.getElementById("initModal");
+    const heartPage = document.getElementById('heartPage');
+    const starPage = document.getElementById('starPage');
+    const heartPageTitle = document.getElementById('heartPageTitle');
+    const cardTitle = document.getElementById('cardTitle');
+    const cardDesc = document.getElementById('cardDesc');
+    const musicBtn = document.getElementById("musicBtn");
+    const musicIcon = document.querySelector(".music-icon");
+    const backgroundMusic = document.getElementById("backgroundMusic");
+
+    let index = 0;
+    let promiseName = "";
+    let supervisorName = "";
+    let signDate = "";
+    let isMusicPlaying = false;
+
+    const failTexts = [
+        "这次分数太低啦，我会加倍好好表现，重新打分好不好~",
+        "看来我还有很多不足，给我一次重新打分的机会吧🥺",
+        "还没到合格线哦，重新打分就能解锁专属告白啦"
+    ];
+
+    // 初始化文字
+    function initPageText() {
+        heartPageTitle.innerText = `❤️${confessedName}同学，准备好了嘛❤️`;
+        cardTitle.innerText = `💖 亲爱的${confessedName}同学 💖`;
+        cardDesc.innerText = `在${scoreTimeRange}期间，${confessorName}同学的表现是否合格，为${confessorName}在此期间的表现打个分吧🥰`;
+    }
+
+    // 获取承诺书内容
+    function getCommitContent() {
+        if(customCommitText){
+            return customCommitText.replaceAll("${confessedName}", confessedName);
+        }
+        return defaultCommit.replaceAll("${confessedName}", confessedName);
+    }
+
+    // 保存修改后的承诺书
+    function saveEdit() {
+        const newContent = document.getElementById("editCommitContent").value;
+        customCommitText = newContent;
+        showCommitMain();
+    }
+
+    // 批量生成星空粒子（星星+流星）
+    function createStarDom(boxDom){
+        const starNum = 400;
+        for (let i = 0; i < starNum; i++) {
+            let starClass = 'star';
+            if (i % 15 === 0) starClass = 'star big';
+            if (i % 20 === 0) starClass = 'star bright';
+            const star = document.createElement('div');
+            star.className = starClass;
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.animationDelay = Math.random() * 5 + 's';
+            boxDom.appendChild(star);
+        }
+        for(let i=0;i<8;i++){
+            const shoot = document.createElement('div');
+            shoot.className = i % 2 === 0 ? 'shooting-star color' : 'shooting-star';
+            shoot.style.animationDelay = Math.random() * 6 + 's';
+            boxDom.appendChild(shoot);
+        }
+    }
+    createStarDom(starPage);
+
+    // 生成启动页爱心
+    function createHearts() {
+        const heartCount = 100;
+        for (let i = 0; i < heartCount; i++) {
+            const heart = document.createElement('div');
+            heart.className = i % 10 === 0 ? 'heart special' : 'heart';
+            const size = Math.random() * 20 + 5;
+            heart.style.width = size + 'px';
+            heart.style.height = size + 'px';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = Math.random() * 100 + 'vh';
+            heart.style.animationDelay = Math.random() * 3 + 's';
+            heartPage.appendChild(heart);
+        }
+    }
+    createHearts();
+
+    // 音乐开关
+    function toggleMusic() {
+        if (isMusicPlaying) {
+            backgroundMusic.pause();
+            musicIcon.textContent = "🎵";
+            musicBtn.classList.add('pause');
+            isMusicPlaying = false;
+        } else {
+            backgroundMusic.play().catch(() => {
+                openModal('<p>💕 请手动点击播放音乐哦 💕</p><button onclick="closeModal()">确定</button>');
+            });
+            musicIcon.textContent = "🎶";
+            musicBtn.classList.remove('pause');
+            isMusicPlaying = true;
+        }
+    }
+    musicBtn.addEventListener("click", toggleMusic);
+
+    // 保存初始填写信息
+    function saveInitInfo() {
+        const newConfessor = document.getElementById("confessorName").value.trim();
+        const newConfessed = document.getElementById("confessedName").value.trim();
+        const newTimeRange = document.getElementById("scoreTimeRange").value.trim();
+        if (!newConfessor || !newConfessed || !newTimeRange) {
+            alert("所有信息不能为空！");
+            return;
+        }
+        confessorName = newConfessor;
+        confessedName = newConfessed;
+        scoreTimeRange = newTimeRange;
+        initModal.style.display = "none";
+        initPageText();
+    }
+
+    // 进入主页面
+    function enterMainPage() {
+        heartPage.style.opacity = 0;
+        heartPage.style.transform = 'scale(0.9)';
+        setTimeout(() => {
+            heartPage.style.display = 'none';
+            if (!isMusicPlaying) toggleMusic();
+        }, 1800);
+    }
+
+    // 打开星河页面
+    function openStarPage() {
+        starPage.style.display = 'flex';
+        starPage.style.opacity = 0;
+        starPage.style.transform = 'scale(0.88)';
+        setTimeout(() => {
+            starPage.style.opacity = 1;
+            starPage.style.transform = 'scale(1)';
+        }, 120);
+    }
+
+    // 返回初心按钮
+    function closeStarPage() {
+        starPage.style.opacity = 0;
+        starPage.style.transform = 'scale(0.88)';
+        setTimeout(() => {
+            starPage.style.display = 'none';
+            let fullCommit = getCommitContent() + `
+承诺人：${promiseName}
+监督人：${supervisorName}
+日  期：${signDate}`;
+            let html = `
+                <p style="font-size:24px; color:#ff4da6; font-weight:bold;">${confessedName}💞我爱你</p>
+                <div class="commit-text">${fullCommit}</div>
+                <button onclick="endAll()">收好初心，故事结束</button>
+            `;
+            openModal(html);
+        }, 600);
+    }
+
+    // 【核心修改】结束页：和返回初心星河背景、星星动画完全一致
+    function endAll(){
+        modal.style.display = "none";
+        document.body.innerHTML = `
+        <div class="star-page" style="display:flex;">
+            <div style="z-index:10;text-align:center;padding:0 20px;">
+                <div style="font-size:40px;margin-bottom:20px;color:#fff;">❤️</div>
+                <div style="font-size:28px;color:#fff;animation:starTextGlow 4s infinite ease-in-out;margin-bottom:16px;">故事到此圆满结束</div>
+                <div style="font-size:22px;color:#fff;text-shadow:0 0 15px #6495ed;">初心永存，爱意不变</div>
+            </div>
+        </div>
+        `;
+        // 动态生成400星星+8流星，和返回初心页面逻辑一模一样
+        const endWrap = document.querySelector(".star-page");
+        const starNum = 400;
+        for (let i = 0; i < starNum; i++) {
+            let cls = 'star';
+            if (i % 15 === 0) cls = 'star big';
+            if (i % 20 === 0) cls = 'star bright';
+            const s = document.createElement('div');
+            s.className = cls;
+            s.style.left = Math.random() * 100 + 'vw';
+            s.style.top = Math.random() * 100 + 'vh';
+            s.style.animationDelay = Math.random() * 5 + 's';
+            endWrap.appendChild(s);
+        }
+        for(let i=0;i<8;i++){
+            const shoot = document.createElement('div');
+            shoot.className = i % 2 === 0 ? 'shooting-star color' : 'shooting-star';
+            shoot.style.animationDelay = Math.random() * 6 + 's';
+            endWrap.appendChild(shoot);
+        }
+    }
+
+    // 弹窗工具
+    function openModal(html) {
+        modal.style.display = "flex";
+        modalMain.innerHTML = html;
+    }
+    function closeModal() {
+        modal.style.display = "none";
+    }
+
+    // 承诺书完整流程
+    function startViewCommit() {
+        closeModal();
+        setTimeout(showCommitMain, 300);
+    }
+    function showCommitMain() {
+        let html = `<div class="commit-text">${getCommitContent()}</div><button onclick="askSatisfied()">看完啦 ❤️</button>`;
+        openModal(html);
+    }
+    function askSatisfied() {
+        let html = `<p>宝宝，对以上的承诺是否满意？</p>
+        <button onclick="goSign()">满意</button>
+        <button onclick="editCommit()">不满意，修改内容</button>`;
+        openModal(html);
+    }
+    function editCommit() {
+        let html = `<textarea class="input-modal" id="editCommitContent">${getCommitContent()}</textarea>
+        <button onclick="saveEdit()">保存</button>
+        <button onclick="askSatisfied()">返回</button>`;
+        openModal(html);
+    }
+    function goSign() {
+        closeModal();
+        setTimeout(showPromiseInput, 300);
+    }
+    function showPromiseInput() {
+        let html = `<p>请输入承诺人姓名 💖</p>
+        <input class="input-modal" id="promiseName" placeholder="承诺人姓名" value="${confessorName}">
+        <button onclick="savePromise()">确定</button>
+        <button onclick="closeModal()">取消</button>`;
+        openModal(html);
+    }
+    function savePromise() {
+        promiseName = document.getElementById("promiseName").value.trim();
+        if (!promiseName) return alert("承诺人姓名不能为空！");
+        closeModal();
+        setTimeout(showSuperInput, 300);
+    }
+    function showSuperInput() {
+        let html = `<p>请输入监督人姓名 💞</p>
+        <input class="input-modal" id="superName" placeholder="监督人姓名" value="${confessedName}">
+        <button onclick="saveSuper()">确定</button>`;
+        openModal(html);
+    }
+    function saveSuper() {
+        supervisorName = document.getElementById("superName").value.trim();
+        if (!supervisorName) return alert("监督人姓名不能为空！");
+        closeModal();
+        setTimeout(showDateInput, 300);
+    }
+    function showDateInput() {
+        let html = `<p>请输入签署日期 💌</p>
+        <input class="input-modal" id="signDate" placeholder="例：2026年06月10日">
+        <button onclick="saveDate()">确定</button>
+        <button onclick="closeModal()">取消</button>`;
+        openModal(html);
+    }
+    function saveDate() {
+        signDate = document.getElementById("signDate").value.trim();
+        if (!signDate) return alert("签署日期不能为空！");
+        closeModal();
+        setTimeout(showFinalCommit, 300);
+    }
+    function showFinalCommit() {
+        let finalText = `${getCommitContent()}
+承诺人：${promiseName}
+监督人：${supervisorName}
+日期：${signDate}`;
+        let html = `<div class="commit-text">${finalText}</div><button onclick="goLove()">继续</button>`;
+        openModal(html);
+    }
+
+    // 告白分页文案
+    function goLove() {
+        closeModal();
+        setTimeout(() => {
+            openModal(`<p>遇见你的那一刻，我才明白心动真正的含义。</p><button onclick="next1()">下一页</button>`);
+        }, 300);
+    }
+    function next1(){
+        closeModal();
+        setTimeout(() => {
+            openModal(`<p>和你相处的每一刻，平凡日常都变得闪闪发光。</p><button onclick="next2()">下一页</button>`);
+        }, 300);
+    }
+    function next2(){
+        closeModal();
+        setTimeout(() => {
+            openModal(`<p>我不想短暂喜欢，我想要长久安稳的陪伴。</p><button onclick="next3()">下一页</button>`);
+        }, 300);
+    }
+    function next3(){
+        closeModal();
+        setTimeout(() => {
+            openModal(`<p>喜怒哀乐我都想与你分享，大事小事都想牵着你的手。</p><button onclick="next4()">下一页</button>`);
+        }, 300);
+    }
+    function next4(){
+        closeModal();
+        setTimeout(() => {
+            openModal(`<p>未来四季三餐，春夏秋冬，我的身边只想是你。</p><button onclick="next5()">下一页</button>`);
+        }, 300);
+    }
+    function next5(){
+        closeModal();
+        setTimeout(() => {
+            openModal(`<p>${confessedName}💘，我喜欢你，愿意和我一直走下去吗？</p>
+            <button onclick="chooseYes()">我愿意</button>
+            <button onclick="chooseNo()">再想想</button>`);
+        }, 300);
+    }
+
+    // 选择分支
+    function chooseYes() {
+        closeModal();
+        setTimeout(() => {
+            openModal(`<p>${confessedName}💞，余生漫漫，我会一直好好爱你！</p><button onclick="openStarPage()">奔赴星河</button>`);
+        }, 300);
+    }
+    function chooseNo() {
+        closeModal();
+        setTimeout(() => {
+            openModal(`<p>我会慢慢努力，直到完全走进你的心里🥺</p>
+            <input type="text" class="input-modal" id="reasonInput" placeholder="告诉我你的顾虑好不好？">
+            <br>
+            <button onclick="submitReason()">提交</button>`);
+        }, 300);
+    }
+    function submitReason() {
+        let reason = document.getElementById("reasonInput").value;
+        if (!reason.trim()) return alert("请告诉我原因嘛～");
+        closeModal();
+        setTimeout(() => {
+            openModal(`<p>我会记住你的想法，慢慢变成更适合你的人</p>
+            <button onclick="finalYes()">我愿意给彼此机会</button>`);
+        }, 300);
+    }
+    function finalYes() {
+        closeModal();
+        setTimeout(() => {
+            openModal(`<p>${confessedName}💞，余生请多多指教！</p><button onclick="openStarPage()">奔赴星河</button>`);
+        }, 300);
+    }
+
+    // 打分判断 60分合格
+    function checkScore() {
+        let val = document.getElementById("score").value;
+        let score = parseInt(val);
+        if (isNaN(score) || score < 0 || score > 100) {
+            openModal('<p>请输入 0 - 100 有效分数</p><button onclick="closeModal()">确定</button>');
+            return;
+        }
+        if (score >= 60) {
+            let html = `<p>合格啦！想查看专属告白承诺书吗？</p>
+            <button onclick="startViewCommit()">想看</button>
+            <button onclick="startViewCommit()">超级想看</button>`;
+            openModal(html);
+        } else {
+            let tip = failTexts[index % failTexts.length];
+            index++;
+            openModal(`<p>${tip}</p><button onclick="closeModal()">确定</button>`);
+        }
+    }
+
+    // 触摸优化
+    document.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('touchstart', () => btn.style.transform = 'translateY(-3px)');
+        btn.addEventListener('touchend', () => btn.style.transform = '');
+    });
+</script>
+</body>
+</html>
